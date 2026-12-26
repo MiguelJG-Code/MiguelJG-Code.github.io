@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Portfolio — Computer Engineer</title>
+  <title>Miguel Vincent Justol — Computer Engineering Portfolio</title>
+  <meta name="description" content="Portfolio of Miguel Vincent Justol, Computer Engineering student at the University of Bohol: ESP32 robots, embedded systems and full-stack web projects." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
@@ -61,7 +62,7 @@
 
     /* PROJECTS */
     #projects { background: var(--bg); }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5px; background: var(--border); border: 1px solid var(--border); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5px; background: var(--border); border: 1px solid var(--border); }
     .project-card { background: var(--surface); padding: 2.5rem; position: relative; overflow: hidden; transition: background 0.2s; }
     .project-card:hover { background: #fafaf8; }
     .project-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent2); transition: width 0.3s; }
@@ -73,6 +74,8 @@
     .tag { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em; color: var(--ink-muted); border: 1px solid var(--border); padding: 0.3rem 0.65rem; background: var(--bg); }
     .project-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; color: var(--ink); text-decoration: none; margin-top: 1.5rem; border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: gap 0.2s; }
     .project-link:hover { gap: 0.75rem; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+    .form-note { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em; color: #777; }
     .card-edit-btn { position: absolute; top: 1rem; right: 1rem; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.06em; padding: 0.3rem 0.65rem; background: var(--ink); color: #fff; border: none; cursor: pointer; display: none; }
     .card-edit-btn:hover { background: var(--accent2); }
     .edit-mode .card-edit-btn { display: block; }
@@ -134,8 +137,12 @@
       #hero { grid-template-columns: 1fr; }
       .hero-left { padding: 4rem 1.5rem 3rem; border-right: none; border-bottom: 1px solid var(--border); }
       .hero-right { padding: 3rem 1.5rem; }
+      #hero > * { min-width: 0; }
+      .stat-box { padding: 1.5rem 1.25rem; }
+      .stat-num { font-size: 2rem; }
       section { padding: 5rem 1.5rem; }
       .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .projects-grid { grid-template-columns: 1fr; }
       .skills-grid { grid-template-columns: 1fr 1fr; }
       .skill-group:nth-child(3n) { border-right: 1px solid var(--border); }
       .skill-group:nth-child(2n) { border-right: none; }
@@ -143,6 +150,12 @@
       footer { padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
       .form-row { grid-template-columns: 1fr; }
       .edit-panel { width: 100%; right: -100%; }
+    }
+    @media (max-width: 600px) {
+      nav { flex-direction: column; gap: 0.6rem; padding: 0.85rem 1rem; }
+      .nav-logo { white-space: nowrap; }
+      .nav-links { gap: 1.25rem; }
+      #hero { padding-top: 96px; }
     }
   </style>
 </head>
@@ -164,14 +177,14 @@
     <div class="hero-left">
       <p class="hero-tag">Computer Engineering Student</p>
       <h1 class="hero-name">Miguel<br><em>Vincent</em><br>Justol</h1>
-      <p class="hero-bio">I build things that sit at the intersection of hardware and software — from embedded systems and circuit design to full-stack applications. Currently in my first year of Compputer Engineering and going into second this year.</p>
+      <p class="hero-bio">I build things that sit at the intersection of hardware and software — from ESP32 robots and embedded firmware to full-stack web applications. I'm a Computer Engineering student at the University of Bohol, finishing my second year and going into my third.</p>
       <a href="#projects" class="hero-cta">View Projects <span class="arrow">→</span></a>
     </div>
     <div class="hero-right">
       <div class="hero-stats">
-        <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Projects Built</div></div>
-        <div class="stat-box"><div class="stat-num">1st→2nd</div><div class="stat-label">Year of Study</div></div>
-        <div class="stat-box"><div class="stat-num">HW+SW</div><div class="stat-label">Focus Area</div></div>
+        <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">Projects Built</div></div>
+        <div class="stat-box"><div class="stat-num">2nd→3rd</div><div class="stat-label">Year of Study</div></div>
+        <div class="stat-box"><div class="stat-num">HW</div><div class="stat-label">Focus Area · Hardware</div></div>
         <div class="stat-box"><div class="stat-num">CompE</div><div class="stat-label">Degree</div></div>
       </div>
     </div>
@@ -182,15 +195,15 @@
     <div class="section-header reveal"><span class="section-num">01</span><h2 class="section-title">About Me</h2></div>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p>I'm a <strong>Computer Engineering student</strong> with a passion for bridging the gap between hardware and software. I love working on systems where both worlds collide writing firmware for microcontrollers, designing PCBs, and building the software layers that make everything talk together.</p>
+        <p>I'm a <strong>Computer Engineering student</strong> with a passion for bridging the gap between hardware and software. I love working on systems where both worlds collide: writing firmware for microcontrollers, designing PCBs, and building the software layers that make everything talk together.</p>
         <p>Outside of coursework, I tinker with <strong>Arduino and ESP32 projects</strong>, explore PC hardware optimization, and build tools that solve real problems. I believe the best engineers understand the full stack — from transistors to user interfaces.</p>
-        <p>This portfolio documents the work I've done throughout my studies a live record of projects, experiments, and everything in between.</p>
+        <p>This portfolio documents the work I've done throughout my studies: a live record of projects, experiments, and everything in between.</p>
       </div>
       <div class="about-sidebar reveal">
-        <div class="sidebar-block"><div class="sidebar-label">University</div><div class="sidebar-value">University Of Bohol</div></div>
+        <div class="sidebar-block"><div class="sidebar-label">University</div><div class="sidebar-value">University of Bohol, Tagbilaran City</div></div>
         <div class="sidebar-block"><div class="sidebar-label">Degree</div><div class="sidebar-value">B.S. Computer Engineering</div></div>
-        <div class="sidebar-block"><div class="sidebar-label">Currently</div><div class="sidebar-value">1st Year → 2nd Year</div></div>
-        <div class="sidebar-block"><div class="sidebar-label">GitHub</div><div class="sidebar-value"><a href="#">github.com/MiguelJG-Code</a></div></div>
+        <div class="sidebar-block"><div class="sidebar-label">Currently</div><div class="sidebar-value">2nd Year → 3rd Year</div></div>
+        <div class="sidebar-block"><div class="sidebar-label">GitHub</div><div class="sidebar-value"><a href="https://github.com/MiguelJG-Code" target="_blank" rel="noopener">github.com/MiguelJG-Code</a></div></div>
       </div>
     </div>
   </section>
@@ -205,7 +218,7 @@
   <section id="skills">
     <div class="section-header reveal"><span class="section-num">03</span><h2 class="section-title">Skills</h2></div>
     <div class="skills-grid" id="skillsGrid"></div>
-    <div class="skills-empty" id="skillsEmpty">Skills coming soon — check back as the years goes on.</div>
+    <div class="skills-empty" id="skillsEmpty">Skills coming soon — check back as the years go on.</div>
   </section>
 
   <!-- CONTACT -->
@@ -214,58 +227,95 @@
     <div class="contact-grid">
       <div class="reveal">
         <h3 class="contact-headline">Let's build<br><em style="color:#d4501a;">something</em><br>together.</h3>
-        <p class="contact-subtext">Whether you're a fellow engineer or someone with an interesting project idea. Drop a message below or reach me at <strong style="color:#ccc;">your@email.com</strong>.</p>
+        <p class="contact-subtext">Whether you're a fellow engineer or someone with an interesting project idea, drop a message below or reach me at <a class="contact-email" href="#" style="color:#ccc;font-weight:500;"></a>.</p>
       </div>
       <div class="contact-form reveal">
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Name</label><input type="text" class="form-input" placeholder="Your Name"></div>
-          <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="your@email.com"></div>
+          <div class="form-group"><label class="form-label" for="cfName">Name</label><input type="text" id="cfName" class="form-input" placeholder="Your Name"></div>
+          <div class="form-group"><label class="form-label" for="cfEmail">Email</label><input type="email" id="cfEmail" class="form-input" placeholder="mvjustol@universityofbohol.edu.ph"></div>
         </div>
-        <div class="form-group"><label class="form-label">Subject</label><input type="text" class="form-input" placeholder="Project collaboration, question..."></div>
-        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Tell me about your project or idea..."></textarea></div>
-        <button class="form-submit">Send Message →</button>
+        <div class="form-group"><label class="form-label" for="cfSubject">Subject</label><input type="text" id="cfSubject" class="form-input" placeholder="Project collaboration, question..."></div>
+        <div class="form-group"><label class="form-label" for="cfMessage">Message</label><textarea id="cfMessage" class="form-textarea" placeholder="Tell me about your project or idea..."></textarea></div>
+        <button type="button" class="form-submit" id="cfSend">Send Message →</button>
+        <p class="form-note">Opens your email app with the message filled in.</p>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <div class="footer-left">© 2025 MIGUEL VINCENT JUSTOL — Computer Engineering Portfolio</div>
-    <div class="footer-right"><a href="#">GitHub</a><a href="#">Resume</a></div>
+    <div class="footer-left">© <span id="footerYear">2026</span> MIGUEL VINCENT JUSTOL — Computer Engineering Portfolio</div>
+    <div class="footer-right"><a href="https://github.com/MiguelJG-Code" target="_blank" rel="noopener">GitHub</a><a class="contact-email-footer" href="#">Email</a></div>
   </footer>
 
   <script>
     // ============================================================
-    // DEFAULT PROJECTS — Replace these 3 with your real projects!
+    // CONTACT EMAIL — change this one line to update every email link
     // ============================================================
+    const CONTACT_EMAIL = "your@email.com";
+
+    // ============================================================
+    // PROJECTS — newest first. Each card links to its folder on GitHub.
+    // "extra" adds more buttons (video, report, live site).
+    // ============================================================
+    const REPO = "https://github.com/MiguelJG-Code/MiguelJG-Code.github.io/tree/main/";
     const defaultProjects = [
       {
-        id: 1,
-        type: "Software",
-        title: "Project One",
-        desc: "A console-based Car Rental Management System written in C that uses text files as its database, supports Admin and Cashier accounts, generates barcodes and receipts, and can send email confirmations.",
-        tags: "C++",
-        link: "https://github.com/MiguelJG-Code/MiguelJG-Code.github.io/tree/main/project-01"
-      },
-      {
-        id: 2,
-        type: "Software",
-        title: "Project Two",
-        desc: "A full-stack web marketplace for buying pigs online, built for Samar region sellers.",
-        tags: "HTML, CSS, JAVASCRIPT (Front end), PHP (Backend API), MySQL (Database), InfinityFree (Hosting)",
-        link: "https://github.com/MiguelJG-Code/MiguelJG-Code.github.io/tree/main/project-02"
+        id: 4,
+        type: "Hardware + Software",
+        title: "MR. BOMBASTIC — Maze Solver Robot",
+        desc: "An ESP32 robot that follows a line and solves line mazes. It explores with the left-hand rule, shortens its path as it goes, then drives the shortest route in a faster second run. A gyroscope times its turns, and a phone page over the robot's own Wi-Fi picks the level and finds shortest paths with breadth-first search.",
+        tags: "ESP32, C++, PD Control, MPU6050, Data Structures",
+        link: REPO + "project-04",
+        extra: [
+          { label: "Watch Video", url: "https://youtube.com/shorts/8Ek9zphc0IA" },
+          { label: "Read Report", url: "project-04/MR-BOMBASTIC-Maze-Solver-Report-Justol.pdf" }
+        ]
       },
       {
         id: 3,
         type: "Hardware + Software",
-        title: "Project Three",
-        desc: "Describe your third project here. Feel free to include a GitHub link so visitors can see the code.",
-        tags: "ESP32, C, Java",
-        link: "https://github.com/MiguelJG-Code/MiguelJG-Code.github.io/tree/main/project-03"
+        title: "Cerberus — Multi-Mode Battle Bot",
+        desc: "An ESP32 battle robot with four modes chosen by DIP switches: autonomous Sumo, Maze and Line Follower, plus Bluetooth-controlled Hockey. A Java desktop app uploads new firmware over Wi-Fi and shows live sensor data while the robot runs.",
+        tags: "ESP32, C++, Java Swing, Wi-Fi OTA, Bluetooth",
+        link: REPO + "project-03"
+      },
+      {
+        id: 2,
+        type: "Software",
+        title: "PigMart — Online Pig Marketplace",
+        desc: "A full-stack marketplace for pig sellers in Samar. Customers browse pigs by breed and size and send purchase requests; admins log in to manage listings and confirm or decline orders.",
+        tags: "HTML, CSS, JavaScript, PHP, MySQL",
+        link: REPO + "project-02",
+        extra: [
+          { label: "Live Site", url: "https://pigmartsamar.infinityfreeapp.com/" }
+        ]
+      },
+      {
+        id: 1,
+        type: "Software",
+        title: "Foursight Car Rental",
+        desc: "A console car rental system in C with Admin and Cashier accounts, rentals, returns and billing. It keeps its data in text files, prints receipts with barcodes, and emails confirmations to customers.",
+        tags: "C, libcurl, Zint, File I/O",
+        link: REPO + "project-01"
       }
     ];
 
-    const defaultSkills = [];
+    // SKILLS — one item per line
+    const defaultSkills = [
+      {
+        title: "Programming",
+        items: "C\nC++ (Arduino / ESP32)\nJava (Swing)\nPHP\nHTML, CSS, JavaScript\nMySQL"
+      },
+      {
+        title: "Embedded & Hardware",
+        items: "ESP32 and Arduino\nIR, ultrasonic and gyro sensors\nL298N motor drivers and PWM\nLiPo power and buck converters\nSoldering and breadboard wiring\nMultimeter troubleshooting"
+      },
+      {
+        title: "Concepts & Tools",
+        items: "Stacks, queues and BFS\nPD control\nREST APIs and admin login\nESP32 web servers and OTA updates\nGit and GitHub\nArduino IDE and Serial Monitor"
+      }
+    ];
 
     // STATE
     let projects = defaultProjects;
@@ -285,7 +335,10 @@
           <h3 class="project-title">${p.title}</h3>
           <p class="project-desc">${p.desc}</p>
           <div class="project-tags">${p.tags.split(',').map(t=>`<span class="tag">${t.trim()}</span>`).join('')}</div>
-          ${p.link && p.link !== '#' ? `<a href="${p.link}" class="project-link" target="_blank">View Project →</a>` : `<a href="#" class="project-link">View Project →</a>`}
+          <div class="project-links">
+            ${p.link && p.link !== '#' ? `<a href="${p.link}" class="project-link" target="_blank" rel="noopener">View Project →</a>` : ''}
+            ${(p.extra || []).map(x => `<a href="${x.url}" class="project-link" target="_blank" rel="noopener">${x.label} →</a>`).join('')}
+          </div>
         `;
         grid.appendChild(card);
       });
@@ -340,9 +393,28 @@
       navLinks.forEach(a => { a.style.color = a.getAttribute('href') === `#${current}` ? '#111' : ''; });
     });
 
+    // CONTACT
+    function setupContact() {
+      document.querySelectorAll('.contact-email').forEach(a => {
+        a.textContent = CONTACT_EMAIL;
+        a.href = 'mailto:' + CONTACT_EMAIL;
+      });
+      document.querySelectorAll('.contact-email-footer').forEach(a => { a.href = 'mailto:' + CONTACT_EMAIL; });
+      document.getElementById('cfSend').addEventListener('click', () => {
+        const name = document.getElementById('cfName').value.trim();
+        const from = document.getElementById('cfEmail').value.trim();
+        const subject = document.getElementById('cfSubject').value.trim() || 'Message from your portfolio';
+        const message = document.getElementById('cfMessage').value.trim();
+        const body = message + '\n\n— ' + (name || 'Anonymous') + (from ? ' (' + from + ')' : '');
+        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      });
+    }
+
     // INIT
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
     renderProjects();
     renderSkills();
+    setupContact();
     observeReveals();
   </script>
 </body>
