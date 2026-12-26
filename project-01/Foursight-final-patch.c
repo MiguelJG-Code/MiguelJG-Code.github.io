@@ -23,8 +23,8 @@
 #endif
 
 #define EMAIL_SENDER_NAME "FOURSIGHT CAR RENTALS"
-#define EMAIL_SENDER_ADDRESS "jazdigamon12@gmail.com"
-#define EMAIL_APP_PASSWORD "zvse hgdn vmna qzrz"
+#define EMAIL_SENDER_ADDRESS "your-email@gmail.com"   /* put your own Gmail here */
+#define EMAIL_APP_PASSWORD "your-app-password"   /* never upload a real app password */
 
 #define MAX_CARS 400
 #define MAX_CUSTOMERS 1000
