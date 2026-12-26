@@ -10,7 +10,7 @@ $db_name = 'your-db-name';
 $db_user = 'your-db-user';
 $db_pass = 'your-db-password';
 
-define('TOKEN_SECRET', 'pigmart_samar_2025');
+define('TOKEN_SECRET', 'CHANGE-THIS-TO-A-LONG-RANDOM-STRING'); // keep the real secret only on the server
 function makeToken($u){ return hash('sha256', $u.TOKEN_SECRET.date('Y-m-d')); }
 function isAdmin($d){ $u=$d['username']??''; $t=$d['token']??''; return $u!==''&&hash_equals(makeToken($u),$t); }
 
@@ -27,15 +27,7 @@ try { $pdo->query("ALTER TABLE pigs ADD COLUMN image_url MEDIUMTEXT AFTER descri
 $action = $_GET['action'] ?? '';
 $data = json_decode(file_get_contents('php://input'), true) ?? [];
 
-if ($action === 'fix_admin') {
-    $h = password_hash('admin123', PASSWORD_BCRYPT);
-    $c = $pdo->query("SELECT COUNT(*) FROM admins")->fetchColumn();
-    if($c>0){ $s=$pdo->prepare("UPDATE admins SET password_hash=? WHERE username='admin'"); $s->execute([$h]); }
-    else { $s=$pdo->prepare("INSERT INTO admins (username,password_hash) VALUES ('admin',?)"); $s->execute([$h]); }
-    echo json_encode(['done'=>true,'verify_test'=>password_verify('admin123',$h)?'PASS':'FAIL']);
-    exit;
-}
-elseif ($action === 'get_pigs') {
+if ($action === 'get_pigs') {
     $stmt = $pdo->query("SELECT * FROM pigs WHERE is_active=1 ORDER BY id DESC");
     echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
 }
